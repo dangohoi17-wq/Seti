@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nạp Kim Cương</title>
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+    background:#f2f2f7;
+}
+
+header{
+    background:linear-gradient(90deg,#ff416c,#ff4b2b);
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.container{
+    padding:15px;
+}
+
+.card{
+    background:white;
+    padding:18px;
+    border-radius:18px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+label{
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:12px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-size:15px;
+}
+
+.price{
+    font-weight:bold;
+    color:#ff3b30;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#007aff;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:active{
+    background:#005ecb;
+}
+
+/* Popup chung */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    width:80%;
+}
+
+.loading{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.success{
+    color:#28a745;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.close-btn{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#007aff;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>NẠP KIM CƯƠNG GAME</header>
+
+<div class="container">
+<div class="card">
+
+<label>ID Tài Khoản</label>
+<input type="text" id="gameID" placeholder="Nhập ID game">
+
+<label>Chọn Gói Kim Cương</label>
+<select id="goiKC" onchange="updatePrice()">
+<option value="20000">113 KC - 20.000đ</option>
+<option value="50000">240 KC - 50.000đ</option>
+<option value="70000">355 KC - 70.000đ</option>
+<option value="140000">720 KC - 140.000đ</option>
+</select>
+
+<div class="price">Số tiền: <span id="price">20.000đ</span></div>
+
+<button onclick="napKimCuong()">NẠP NGAY</button>
+
+</div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+<div class="popup-content" id="popupContent">
+<div class="loading">⏳ Đang xử lý giao dịch...</div>
+</div>
+</div>
+
+<script>
+function updatePrice(){
+    let price = document.getElementById("goiKC").value;
+    document.getElementById("price").innerText =
+        Number(price).toLocaleString('vi-VN') + "đ";
+}
+
+function napKimCuong(){
+    let id = document.getElementById("gameID").value;
+    if(id === ""){
+        alert("Vui lòng nhập ID!");
+        return;
+    }
+
+    let popup = document.getElementById("popup");
+    let content = document.getElementById("popupContent");
+
+    popup.style.display="flex";
+    content.innerHTML = '<div class="loading">⏳ Đang xử lý giao dịch...</div>';
+
+    setTimeout(function(){
+        content.innerHTML = `
+            <div class="success">🎉 Nạp Thành Công!</div>
+            <p>Kim cương sẽ được cộng trong vài phút.</p>
+            <button class="close-btn" onclick="dongPopup()">OK</button>
+        `;
+    },2000);
+}
+
+function dongPopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
